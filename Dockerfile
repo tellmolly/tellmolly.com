@@ -1,11 +1,11 @@
-FROM php:8.5-fpm
+FROM php:8.6-fpm
 
 WORKDIR /app
 
 ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
 
 RUN chmod +x /usr/local/bin/install-php-extensions && sync && \
-    install-php-extensions pdo_mysql bcmath pcntl zip gd
+    install-php-extensions pdo_mysql bcmath pcntl zip gd mbstring
 
 RUN apt-get update -y && apt-get install -y sendmail unzip
 
